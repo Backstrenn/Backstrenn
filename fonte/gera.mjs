@@ -114,16 +114,17 @@ function tecnologias() {
     `<radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${RED}" stop-opacity=".24"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>`));
 }
 
-// ---------- LINHA DO TEMPO: datas dos commits de cada repositório. Duas trilhas, como um git log --graph
+// ---------- LINHA DO TEMPO: data dos commits; nos projetos sem repositório, data dos arquivos. Duas trilhas, como um git log --graph
 const TEMPO = [
-  ['2024'], ['09 abr', 'Folha de pagamento', 'Java, em equipe', 0], ['06 abr', 'Sistema de tarefas', 'JavaScript', 0], ['08 mai', 'Painel de guias', 'HTML, CSS', 0],
-  ['20 set', 'Site responsivo', 'React, TypeScript', 0], ['23 set', 'Gerenciador de orçamento', 'React, Firebase', 0], ['06 nov', 'Estoque Fácil', 'React, Tailwind', 0], ['21 nov', 'Site institucional', 'React, Vite', 0],
+  ['2024'], ['06 abr', 'Sistema de tarefas', 'JavaScript', 0], ['09 abr', 'Folha de pagamento', 'Java, em equipe', 0], ['08 mai', 'Painel de guias', 'HTML, CSS', 0],
+  ['27 ago', 'Lista de tarefas', 'React, em equipe', 0], ['20 set', 'Site responsivo', 'React, TypeScript', 0], ['23 set', 'Gerenciador de orçamento', 'React, Firebase', 0], ['06 nov', 'Estoque Fácil', 'React, Tailwind', 0], ['21 nov', 'Site institucional', 'React, Vite', 0],
   ['2025'], ['19 mar', 'App mobile', 'React Native, em equipe', 0], ['25 abr', 'Protótipo de jogo', 'Godot 4', 0],
+  ['30 out', 'Análise da Netflix', 'Java, Hadoop, em equipe', 0], ['10 nov', 'WhipApp', 'React Native, Django, em equipe', 0], ['24 nov', 'Automação por Wi-Fi', 'Arduino, em equipe', 0],
   ['2026'], ['09 set', 'Acha Chassi', 'Python, JavaScript', 1], ['15 set', 'Cofre de arquivos', 'PHP, JavaScript', 1], ['19 set', 'Sumi Player', 'GLSL, Lua, C#', 1], ['02 out', 'VIN Lock', 'Python, JavaScript', 1], ['08 out', 'BIN2XDF', 'JavaScript', 1],
 ];
 function tempo() {
   const W = 1280, X0 = 84, X1 = 132; let y = 64, s = '', nos = '', ini = 0, desvio = 0, fim0 = 0, fim1 = 0;
-  const L = [...TEMPO]; [L[1], L[2]] = [L[2], L[1]]; // ordem cronológica
+  const L = TEMPO;
   for (const l of L) {
     if (l.length === 1) { if (l[0] === '2026') desvio = y - 8; s += letras(l[0], 196, y, 46, RED) + `<path d="M${196 + larg(l[0], 46) + 28} ${y + 23}H1230" stroke="${LINE}" stroke-width="2"/>`; y += 104; continue; }
     const x = l[3] ? X1 : X0, cor = l[3] ? RED : WHITE; if (!ini) ini = y; if (l[3]) fim1 = y; else fim0 = y;
