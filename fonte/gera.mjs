@@ -21,6 +21,7 @@ const G = {
   O: [84, O], P: [84, P], Q: [86, O + 'M48 66L80 104'], R: [84, P + 'M42 60L76 98'],
   S: [84, 'M78 8H24Q8 8 8 24V34Q8 50 24 50H60Q76 50 76 66V76Q76 92 60 92H6'], T: [84, 'M0 8H84M42 8V100'],
   U: [84, 'M8 0V76Q8 92 24 92H60Q76 92 76 76V0'], V: [88, 'M7 0L44 88L81 0'], W: [116, 'M7 0L32 90L58 22L84 90L109 0'], X: [84, 'M6 2L78 98M78 2L6 98'], Y: [84, 'M6 0L42 48L78 0M42 44V100'],
+  0: [84, O], 4: [84, 'M8 0V48Q8 64 24 64H76M76 0V100'], 5: [84, 'M80 8H8V50H60Q76 50 76 66V76Q76 92 60 92H6'], 6: [84, 'M76 8H24Q8 8 8 24V76Q8 92 24 92H60Q76 92 76 76V62Q76 46 60 46H8'],
   2: [84, 'M6 8H60Q76 8 76 24V34Q76 50 60 50H24Q8 50 8 66V92H80'], '#': [92, 'M32 4L24 96M68 4L60 96M4 34H90M2 66H88'],
 };
 const larg = (t, h) => ([...t].reduce((a, c) => a + (c === ' ' ? 46 : G[c][0] + 17), 0) - 17) * h / 100;
@@ -112,4 +113,27 @@ function tecnologias() {
     `.f path{stroke-dasharray:9 200;animation:f 5.2s linear infinite}@keyframes f{from{stroke-dashoffset:9}to{stroke-dashoffset:-110}}.d{opacity:.1;animation:d 4s ease-in-out infinite}@keyframes d{0%,100%{opacity:.08}50%{opacity:.5}}`,
     `<radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${RED}" stop-opacity=".24"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>`));
 }
-topo(); chassi(); vin(); xdf(); sumi(); cofre(); tecnologias();
+
+// ---------- LINHA DO TEMPO: datas dos commits de cada repositório. Duas trilhas, como um git log --graph
+const TEMPO = [
+  ['2024'], ['09 abr', 'Folha de pagamento', 'Java, em equipe', 0], ['06 abr', 'Sistema de tarefas', 'JavaScript', 0], ['08 mai', 'Painel de guias', 'HTML, CSS', 0],
+  ['20 set', 'Site responsivo', 'React, TypeScript', 0], ['23 set', 'Gerenciador de orçamento', 'React, Firebase', 0], ['06 nov', 'Estoque Fácil', 'React, Tailwind', 0], ['21 nov', 'Site institucional', 'React, Vite', 0],
+  ['2025'], ['19 mar', 'App mobile', 'React Native, em equipe', 0], ['25 abr', 'Protótipo de jogo', 'Godot 4', 0],
+  ['2026'], ['09 set', 'Acha Chassi', 'Python, JavaScript', 1], ['15 set', 'Cofre de arquivos', 'PHP, JavaScript', 1], ['19 set', 'Sumi Player', 'GLSL, Lua, C#', 1], ['02 out', 'VIN Lock', 'Python, JavaScript', 1], ['08 out', 'BIN2XDF', 'JavaScript', 1],
+];
+function tempo() {
+  const W = 1280, X0 = 84, X1 = 132; let y = 64, s = '', nos = '', ini = 0, desvio = 0, fim0 = 0, fim1 = 0;
+  const L = [...TEMPO]; [L[1], L[2]] = [L[2], L[1]]; // ordem cronológica
+  for (const l of L) {
+    if (l.length === 1) { if (l[0] === '2026') desvio = y - 8; s += letras(l[0], 196, y, 46, RED) + `<path d="M${196 + larg(l[0], 46) + 28} ${y + 23}H1230" stroke="${LINE}" stroke-width="2"/>`; y += 104; continue; }
+    const x = l[3] ? X1 : X0, cor = l[3] ? RED : WHITE; if (!ini) ini = y; if (l[3]) fim1 = y; else fim0 = y;
+    nos += `<circle cx="${x}" cy="${y - 10}" r="10" fill="${BG}" stroke="${cor}" stroke-width="6"/>`;
+    s += `<text x="196" y="${y}" fill="${MUD}" font-size="25">${l[0]}</text><text x="330" y="${y}" fill="${WHITE}" font-size="31" font-weight="700">${l[1]}</text><text x="1230" y="${y}" text-anchor="end" fill="${MUD}" font-size="25">${l[2]}</text>`; y += 62;
+    if (L[L.indexOf(l) + 1]?.length === 1) y += 4;
+  }
+  const H = y + 2, t0 = `M${X0} ${ini - 10}V${desvio + 20}C${X0} ${desvio + 62} ${X1} ${desvio + 40} ${X1} ${desvio + 86}V${fim1 - 10}`;
+  salva('linha-do-tempo.svg', doc(W, H, 'Linha do tempo dos projetos, de 2024 a 2026', `<rect width="${W}" height="${H}" fill="url(#g)"/><path d="${t0}" fill="none" stroke="url(#t)" stroke-width="6"/><path class="u" d="${t0}" pathLength="100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${nos}<circle class="h" cx="${X1}" cy="${fim1 - 10}" r="20" fill="none" stroke="${RED}" stroke-width="3"/><g ${MONO}>${s}</g>`,
+    `.u{stroke-dasharray:4 200;animation:u 7s linear infinite}@keyframes u{from{stroke-dashoffset:4}to{stroke-dashoffset:-101}}.h{animation:h 1.8s ease-out infinite}@keyframes h{from{opacity:1}to{opacity:0}}`,
+    `<radialGradient id="g" cx="12%" cy="88%" r="60%"><stop offset="0" stop-color="${RED}" stop-opacity=".2"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="${ini}" x2="0" y2="${fim1}"><stop offset="0" stop-color="#8b9096"/><stop offset="${f((desvio - ini) / (fim1 - ini) * 100)}%" stop-color="${WHITE}"/><stop offset="${f((desvio + 86 - ini) / (fim1 - ini) * 100)}%" stop-color="${RED}"/></linearGradient>`));
+}
+tempo(); topo(); chassi(); vin(); xdf(); sumi(); cofre(); tecnologias();

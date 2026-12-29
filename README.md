@@ -46,6 +46,8 @@ Nuvem própria, sem framework: upload em partes que continua de onde parou, nív
 
 <img src="img/tecnologias.svg" width="100%" alt="Tecnologias: JavaScript, TypeScript, React Native, PHP, Firebase, Python, GLSL, Lua, PowerShell e C#">
 
+<img src="img/linha-do-tempo.svg" width="100%" alt="Linha do tempo. 2024: sistema de tarefas, folha de pagamento em Java, painel de guias, site responsivo, gerenciador de orçamento, Estoque Fácil e site institucional. 2025: app mobile e protótipo de jogo em Godot. 2026: Acha Chassi, Cofre de arquivos, Sumi Player, VIN Lock e BIN2XDF.">
+
 <details>
 <summary><code>$ cat mensagem.hex</code></summary>
 
